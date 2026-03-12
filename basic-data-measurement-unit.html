@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计量单位 - 财务中台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003eb3',
+                        secondary: '#e6eeff',
+                        accent: '#ff6b6b',
+                        neutral: '#f5f5f5',
+                    },
+                    boxShadow: {
+                        card: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .sidebar-icon {
+                @apply flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200;
+            }
+            .sidebar-icon:hover {
+                @apply bg-primary/10 text-primary;
+            }
+            .sidebar-icon.active {
+                @apply bg-primary text-white;
+            }
+            .btn-primary {
+                @apply bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all duration-200;
+            }
+            .btn-secondary {
+                @apply bg-white text-primary border border-primary px-4 py-2 rounded-lg hover:bg-primary/5 transition-all duration-200;
+            }
+            .btn-danger {
+                @apply bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent/90 transition-all duration-200;
+            }
+            .input-field {
+                @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200;
+            }
+            .table-row-hover {
+                @apply hover:bg-gray-50 transition-all duration-200;
+            }
+            .badge {
+                @apply px-2 py-1 text-xs font-medium rounded-full;
+            }
+            .badge-active {
+                @apply bg-green-100 text-green-800;
+            }
+            .badge-inactive {
+                @apply bg-gray-100 text-gray-800;
+            }
+            .tree-node {
+                @apply flex items-center space-x-2 py-1 px-2 rounded cursor-pointer hover:bg-gray-100 transition-all duration-200;
+            }
+            .tree-node.active {
+                @apply bg-primary/10 text-primary;
+            }
+            .tree-node-level-1 {
+                @apply pl-4;
+            }
+            .tree-node-level-2 {
+                @apply pl-8;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <div id="sidebar" class="w-64 bg-white shadow-md transition-all duration-300 ease-in-out z-10">
+            <div class="flex items-center justify-between p-4 border-b">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fa fa-line-chart text-white"></i>
+                    </div>
+                    <h1 class="text-lg font-semibold text-gray-800">财务中台</h1>
+                </div>
+                <button id="toggle-sidebar" class="text-gray-500 hover:text-primary">
+                    <i class="fa fa-angle-left"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <nav class="space-y-1">
+                    <a href="index.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                        <i class="fa fa-dashboard w-5 text-gray-500"></i>
+                        <span class="text-gray-700">仪表盘</span>
+                    </a>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-gray-100">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa fa-database w-5 text-primary"></i>
+                                <span class="text-primary font-medium">基础资料</span>
+                            </div>
+                            <i class="fa fa-angle-down text-primary"></i>
+                        </div>
+                        <div class="pl-8 space-y-1">
+                            <a href="basic-data-financial-subject.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-building w-5 text-gray-500"></i>
+                                <span class="text-gray-700">财务主体</span>
+                            </a>
+                            <a href="basic-data-business-partner.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-users w-5 text-gray-500"></i>
+                                <span class="text-gray-700">客商</span>
+                            </a>
+                            <a href="basic-data-project.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-briefcase w-5 text-gray-500"></i>
+                                <span class="text-gray-700">项目</span>
+                            </a>
+                            <a href="basic-data-material.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-cubes w-5 text-gray-500"></i>
+                                <span class="text-gray-700">物料</span>
+                            </a>
+                            <a href="basic-data-design-fee-cost-ratio.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-percent w-5 text-gray-500"></i>
+                                <span class="text-gray-700">设计费成本比例配置</span>
+                            </a>
+                            <a href="basic-data-currency.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-money w-5 text-gray-500"></i>
+                                <span class="text-gray-700">币别</span>
+                            </a>
+                            <a href="basic-data-accounting-calendar.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-calendar w-5 text-gray-500"></i>
+                                <span class="text-gray-700">会计日历</span>
+                            </a>
+                            <a href="basic-data-document-type.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-file-text w-5 text-gray-500"></i>
+                                <span class="text-gray-700">单据类型</span>
+                            </a>
+                            <a href="basic-data-tax-rate.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-calculator w-5 text-gray-500"></i>
+                                <span class="text-gray-700">税率</span>
+                            </a>
+                            <a href="basic-data-invoice-type.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-file-invoice w-5 text-gray-500"></i>
+                                <span class="text-gray-700">发票类型</span>
+                            </a>
+                            <a href="basic-data-measurement-unit.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium">
+                                <i class="fa fa-balance-scale w-5"></i>
+                                <span>计量单位</span>
+                            </a>
+                            <a href="basic-data-demand-type.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-list w-5 text-gray-500"></i>
+                                <span class="text-gray-700">需求类型</span>
+                            </a>
+                            <a href="basic-data-source-system.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                                <i class="fa fa-link w-5 text-gray-500"></i>
+                                <span class="text-gray-700">来源系统</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="project-management-accounting-method.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                        <i class="fa fa-cogs w-5 text-gray-500"></i>
+                        <span class="text-gray-700">项目管理</span>
+                    </a>
+                    <a href="receivables-management.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                        <i class="fa fa-credit-card w-5 text-gray-500"></i>
+                        <span class="text-gray-700">应收管理</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部导航 -->
+            <header class="bg-white shadow-sm z-10">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-4">
+                        <button id="mobile-toggle" class="lg:hidden text-gray-500 hover:text-primary">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <h2 class="text-xl font-semibold text-gray-800">计量单位</h2>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <input type="text" placeholder="搜索..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200">
+                            <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-gray-700">管理员</span>
+                            <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                                <i class="fa fa-user text-gray-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 内容区域 -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- 左侧计量单位组 -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-lg shadow-card p-4 h-full">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-medium text-gray-800">计量单位组</h3>
+                                <div class="space-x-2">
+                                    <button id="add-group-btn" class="btn-primary text-sm py-1 px-2">
+                                        <i class="fa fa-plus mr-1"></i> 新增分组
+                                    </button>
+                                    <button id="edit-group-btn" class="btn-secondary text-sm py-1 px-2">
+                                        <i class="fa fa-pencil mr-1"></i> 编辑分组
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="tree-node active">
+                                    <i class="fa fa-folder text-primary"></i>
+                                    <span>全部</span>
+                                </div>
+                                <div class="tree-node tree-node-level-1">
+                                    <i class="fa fa-folder"></i>
+                                    <span>长度单位</span>
+                                </div>
+                                <div class="tree-node tree-node-level-2">
+                                    <i class="fa fa-file-o"></i>
+                                    <span>米</span>
+                                </div>
+                                <div class="tree-node tree-node-level-2">
+                                    <i class="fa fa-file-o"></i>
+                                    <span>厘米</span>
+                                </div>
+                                <div class="tree-node tree-node-level-1">
+                                    <i class="fa fa-folder"></i>
+                                    <span>重量单位</span>
+                                </div>
+                                <div class="tree-node tree-node-level-2">
+                                    <i class="fa fa-file-o"></i>
+                                    <span>千克</span>
+                                </div>
+                                <div class="tree-node tree-node-level-2">
+                                    <i class="fa fa-file-o"></i>
+                                    <span>克</span>
+                                </div>
+                                <div class="tree-node tree-node-level-1">
+                                    <i class="fa fa-folder"></i>
+                                    <span>数量单位</span>
+                                </div>
+                                <div class="tree-node tree-node-level-2">
+                                    <i class="fa fa-file-o"></i>
+                                    <span>个</span>
+                                </div>
+                                <div class="tree-node tree-node-level-2">
+                                    <i class="fa fa-file-o"></i>
+                                    <span>件</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧计量单位列表 -->
+                    <div class="lg:col-span-3">
+                        <!-- 按钮区域 -->
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-medium text-gray-800">计量单位列表</h3>
+                            <button id="add-btn" class="btn-primary">
+                                <i class="fa fa-plus mr-1"></i> 新增
+                            </button>
+                        </div>
+
+                        <!-- 数据表格 -->
+                        <div class="bg-white rounded-lg shadow-card overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">计量单位编码</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">计量单位名称</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">精度</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr class="table-row-hover">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">UNIT001</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">米</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <label class="relative inline-flex items-center cursor-pointer">
+                                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                                </label>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-3 edit-btn" data-id="1">
+                                                    <i class="fa fa-pencil"></i> 编辑
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row-hover">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">UNIT002</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">厘米</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <label class="relative inline-flex items-center cursor-pointer">
+                                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                                </label>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-3 edit-btn" data-id="2">
+                                                    <i class="fa fa-pencil"></i> 编辑
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row-hover">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">UNIT003</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">千克</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <label class="relative inline-flex items-center cursor-pointer">
+                                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                                </label>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-3 edit-btn" data-id="3">
+                                                    <i class="fa fa-pencil"></i> 编辑
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row-hover">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">UNIT004</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">个</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <label class="relative inline-flex items-center cursor-pointer">
+                                                    <input type="checkbox" value="" class="sr-only peer">
+                                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                                </label>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-3 edit-btn" data-id="4">
+                                                    <i class="fa fa-pencil"></i> 编辑
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- 分页 -->
+                            <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                                <div class="text-sm text-gray-700">
+                                    显示 <span class="font-medium">1</span> 到 <span class="font-medium">4</span> 共 <span class="font-medium">4</span> 条记录
+                                </div>
+                                <div class="flex space-x-1">
+                                    <button class="px-3 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                        <i class="fa fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button class="px-3 py-1 rounded border border-primary bg-primary text-white">1</button>
+                                    <button class="px-3 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                        <i class="fa fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 新增/编辑计量单位模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-4 border-b">
+                <h3 id="modal-title" class="text-lg font-semibold text-gray-800">新增计量单位</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="form">
+                    <input type="hidden" id="id">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">计量单位编码 <span class="text-red-500">*</span></label>
+                            <input type="text" id="code" class="input-field" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">计量单位名称 <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" class="input-field" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">计量单位组 <span class="text-red-500">*</span></label>
+                            <select id="group" class="input-field" required>
+                                <option value="">请选择</option>
+                                <option value="length">长度单位</option>
+                                <option value="weight">重量单位</option>
+                                <option value="quantity">数量单位</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">精度 <span class="text-red-500">*</span></label>
+                            <input type="number" id="precision" class="input-field" min="0" max="10" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">状态</label>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="status" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            <span class="ml-2 text-sm font-medium text-gray-700">启用</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="flex justify-end space-x-2 p-4 border-t">
+                <button id="cancel-btn" class="btn-secondary">
+                    取消
+                </button>
+                <button id="save-btn" class="btn-primary">
+                    保存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑计量单位组模态框 -->
+    <div id="group-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-4 border-b">
+                <h3 id="group-modal-title" class="text-lg font-semibold text-gray-800">新增计量单位组</h3>
+                <button id="close-group-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="group-form">
+                    <input type="hidden" id="group-id">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">上级分组</label>
+                        <select id="parent-group" class="input-field">
+                            <option value="">无</option>
+                            <option value="length">长度单位</option>
+                            <option value="weight">重量单位</option>
+                            <option value="quantity">数量单位</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">编码 <span class="text-red-500">*</span></label>
+                        <input type="text" id="group-code" class="input-field" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">名称 <span class="text-red-500">*</span></label>
+                        <input type="text" id="group-name" class="input-field" required>
+                    </div>
+                </form>
+            </div>
+            <div class="flex justify-end space-x-2 p-4 border-t">
+                <button id="cancel-group-btn" class="btn-secondary">
+                    取消
+                </button>
+                <button id="save-group-btn" class="btn-primary">
+                    保存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 侧边栏折叠/展开
+        document.getElementById('toggle-sidebar').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('w-64')) {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-20');
+                this.innerHTML = '<i class="fa fa-angle-right"></i>';
+                // 隐藏文字
+                document.querySelectorAll('.sidebar span').forEach(span => {
+                    span.classList.add('hidden');
+                });
+            } else {
+                sidebar.classList.remove('w-20');
+                sidebar.classList.add('w-64');
+                this.innerHTML = '<i class="fa fa-angle-left"></i>';
+                // 显示文字
+                document.querySelectorAll('.sidebar span').forEach(span => {
+                    span.classList.remove('hidden');
+                });
+            }
+        });
+
+        // 移动端侧边栏切换
+        document.getElementById('mobile-toggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('fixed');
+            sidebar.classList.toggle('inset-y-0');
+            sidebar.classList.toggle('left-0');
+            sidebar.classList.toggle('z-50');
+        });
+
+        // 计量单位模态框操作
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const addBtn = document.getElementById('add-btn');
+        const closeModal = document.getElementById('close-modal');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const saveBtn = document.getElementById('save-btn');
+        const form = document.getElementById('form');
+
+        // 打开新增模态框
+        addBtn.addEventListener('click', function() {
+            modalTitle.textContent = '新增计量单位';
+            form.reset();
+            document.getElementById('status').checked = true;
+            modal.classList.remove('hidden');
+        });
+
+        // 打开编辑模态框
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                modalTitle.textContent = '编辑计量单位';
+                // 模拟填充数据
+                if (id === '1') {
+                    document.getElementById('code').value = 'UNIT001';
+                    document.getElementById('name').value = '米';
+                    document.getElementById('group').value = 'length';
+                    document.getElementById('precision').value = '2';
+                    document.getElementById('status').checked = true;
+                } else if (id === '2') {
+                    document.getElementById('code').value = 'UNIT002';
+                    document.getElementById('name').value = '厘米';
+                    document.getElementById('group').value = 'length';
+                    document.getElementById('precision').value = '0';
+                    document.getElementById('status').checked = true;
+                } else if (id === '3') {
+                    document.getElementById('code').value = 'UNIT003';
+                    document.getElementById('name').value = '千克';
+                    document.getElementById('group').value = 'weight';
+                    document.getElementById('precision').value = '2';
+                    document.getElementById('status').checked = true;
+                } else if (id === '4') {
+                    document.getElementById('code').value = 'UNIT004';
+                    document.getElementById('name').value = '个';
+                    document.getElementById('group').value = 'quantity';
+                    document.getElementById('precision').value = '0';
+                    document.getElementById('status').checked = false;
+                }
+                modal.classList.remove('hidden');
+            });
+        });
+
+        // 关闭模态框
+        function closeModalFunc() {
+            modal.classList.add('hidden');
+        }
+
+        closeModal.addEventListener('click', closeModalFunc);
+        cancelBtn.addEventListener('click', closeModalFunc);
+
+        // 点击模态框外部关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModalFunc();
+            }
+        });
+
+        // 保存按钮
+        saveBtn.addEventListener('click', function() {
+            if (form.checkValidity()) {
+                // 模拟保存操作
+                alert('保存成功！');
+                closeModalFunc();
+            } else {
+                form.reportValidity();
+            }
+        });
+
+        // 计量单位组模态框操作
+        const groupModal = document.getElementById('group-modal');
+        const groupModalTitle = document.getElementById('group-modal-title');
+        const addGroupBtn = document.getElementById('add-group-btn');
+        const editGroupBtn = document.getElementById('edit-group-btn');
+        const closeGroupModal = document.getElementById('close-group-modal');
+        const cancelGroupBtn = document.getElementById('cancel-group-btn');
+        const saveGroupBtn = document.getElementById('save-group-btn');
+        const groupForm = document.getElementById('group-form');
+
+        // 打开新增分组模态框
+        addGroupBtn.addEventListener('click', function() {
+            groupModalTitle.textContent = '新增计量单位组';
+            groupForm.reset();
+            groupModal.classList.remove('hidden');
+        });
+
+        // 打开编辑分组模态框
+        editGroupBtn.addEventListener('click', function() {
+            groupModalTitle.textContent = '编辑计量单位组';
+            // 模拟填充数据
+            document.getElementById('parent-group').value = '';
+            document.getElementById('group-code').value = 'LENGTH';
+            document.getElementById('group-name').value = '长度单位';
+            groupModal.classList.remove('hidden');
+        });
+
+        // 关闭分组模态框
+        function closeGroupModalFunc() {
+            groupModal.classList.add('hidden');
+        }
+
+        closeGroupModal.addEventListener('click', closeGroupModalFunc);
+        cancelGroupBtn.addEventListener('click', closeGroupModalFunc);
+
+        // 点击分组模态框外部关闭
+        groupModal.addEventListener('click', function(e) {
+            if (e.target === groupModal) {
+                closeGroupModalFunc();
+            }
+        });
+
+        // 保存分组按钮
+        saveGroupBtn.addEventListener('click', function() {
+            if (groupForm.checkValidity()) {
+                // 模拟保存操作
+                alert('保存成功！');
+                closeGroupModalFunc();
+            } else {
+                groupForm.reportValidity();
+            }
+        });
+
+        // 状态切换
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // 模拟状态切换操作
+                console.log('状态切换:', this.checked ? '启用' : '停用');
+            });
+        });
+
+        // 树节点点击事件
+        document.querySelectorAll('.tree-node').forEach(node => {
+            node.addEventListener('click', function() {
+                // 移除所有节点的active状态
+                document.querySelectorAll('.tree-node').forEach(n => {
+                    n.classList.remove('active');
+                });
+                // 添加当前节点的active状态
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

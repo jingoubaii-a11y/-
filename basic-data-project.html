@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>财务中台 - 项目</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003eb3',
+                        secondary: '#e6f0ff',
+                        accent: '#ff6b6b',
+                        neutral: '#f5f7fa'
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'md': '8px',
+                        'lg': '12px',
+                        'xl': '16px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .sidebar-icon {
+                @apply w-6 h-6 text-gray-600;
+            }
+            .sidebar-icon-active {
+                @apply w-6 h-6 text-primary;
+            }
+            .card-shadow {
+                @apply shadow-md hover:shadow-lg transition-shadow duration-300;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral min-h-screen">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="flex justify-between items-center px-4 py-3">
+            <div class="flex items-center space-x-2">
+                <button id="sidebar-toggle" class="p-2 rounded-md hover:bg-gray-100">
+                    <i class="fa fa-bars text-gray-600"></i>
+                </button>
+                <h1 class="text-xl font-semibold text-primary">财务中台</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="搜索..." class="pl-10 pr-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <i class="fa fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-600">管理员</span>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+                        <i class="fa fa-user text-gray-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- 侧边栏 -->
+        <aside id="sidebar" class="w-64 bg-white shadow-md fixed h-screen overflow-y-auto transition-all duration-300 z-40">
+            <nav class="py-4">
+                <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase">主要功能</div>
+                <a href="index.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fa fa-dashboard sidebar-icon mr-3"></i>
+                    <span>首页</span>
+                </a>
+                <div class="mt-4">
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase">基础资料</div>
+                    <a href="basic-data-financial-subject.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-building sidebar-icon mr-3"></i>
+                        <span>财务主体</span>
+                    </a>
+                    <a href="basic-data-business-partner.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-users sidebar-icon mr-3"></i>
+                        <span>客商</span>
+                    </a>
+                    <a href="basic-data-project.html" class="flex items-center px-4 py-3 text-primary bg-secondary border-l-4 border-primary">
+                        <i class="fa fa-tasks sidebar-icon-active mr-3"></i>
+                        <span>项目</span>
+                    </a>
+                    <a href="basic-data-material.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-cubes sidebar-icon mr-3"></i>
+                        <span>物料</span>
+                    </a>
+                    <a href="basic-data-common.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-cog sidebar-icon mr-3"></i>
+                        <span>公共资料</span>
+                    </a>
+                </div>
+                <div class="mt-4">
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase">项目管理</div>
+                    <a href="project-overview.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-eye sidebar-icon mr-3"></i>
+                        <span>项目概览</span>
+                    </a>
+                    <a href="project-acceptance.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-check-circle sidebar-icon mr-3"></i>
+                        <span>工序验收管理</span>
+                    </a>
+                    <a href="project-accounting-method.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-calculator sidebar-icon mr-3"></i>
+                        <span>核算方法管理</span>
+                    </a>
+                    <a href="project-accounting.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-book sidebar-icon mr-3"></i>
+                        <span>项目核算</span>
+                    </a>
+                </div>
+                <div class="mt-4">
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase">应收管理</div>
+                    <a href="receivable-invoice.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-file-text sidebar-icon mr-3"></i>
+                        <span>应收单</span>
+                    </a>
+                    <a href="receivable-payment.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                        <i class="fa fa-credit-card sidebar-icon mr-3"></i>
+                        <span>收款单</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 ml-64 p-6 transition-all duration-300">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">项目</h2>
+                <p class="text-gray-600 mt-1">统一管理项目信息，作为财务核算、成本归集、收入确认与项目分析的核心维度</p>
+            </div>
+
+            <!-- 操作按钮区 -->
+            <div class="bg-white rounded-lg p-4 mb-6 card-shadow">
+                <div class="flex flex-wrap gap-3">
+                    <button id="add-project" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md flex items-center">
+                        <i class="fa fa-plus mr-2"></i> 新增
+                    </button>
+                </div>
+            </div>
+
+            <!-- 搜索条件区 -->
+            <div class="bg-white rounded-lg p-4 mb-6 card-shadow">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">搜索条件</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">公司</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">请选择</option>
+                            <option value="1">深圳积木科技有限公司</option>
+                            <option value="2">北京积木科技有限公司</option>
+                            <option value="3">上海积木科技有限公司</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">项目类型</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">请选择</option>
+                            <option value="1">整装</option>
+                            <option value="2">软装</option>
+                            <option value="3">设计费</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">合同号</label>
+                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">客户</label>
+                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md mr-2">
+                        <i class="fa fa-search mr-1"></i> 查询
+                    </button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-md">
+                        <i class="fa fa-refresh mr-1"></i> 重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 数据列表区 -->
+            <div class="bg-white rounded-lg p-4 card-shadow">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">公司</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">项目类型</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">需求类型</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">合同号</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">订单号</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">客户</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">合同状态</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">关闭状态</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">深圳积木科技有限公司</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">整装</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">住宅装修</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">HT20260301</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">OD20260301</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">张三</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        <span class="ml-3 text-sm font-medium text-gray-700">打开</span>
+                                    </label>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">打开</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a href="#" class="text-primary hover:text-primary-dark mr-3">查看</a>
+                                    <a href="#" class="text-gray-600 hover:text-gray-900">编辑</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">北京积木科技有限公司</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">软装</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">办公室装修</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">HT20260302</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">OD20260302</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">李四</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        <span class="ml-3 text-sm font-medium text-gray-700">打开</span>
+                                    </label>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">打开</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a href="#" class="text-primary hover:text-primary-dark mr-3">查看</a>
+                                    <a href="#" class="text-gray-600 hover:text-gray-900">编辑</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">上海积木科技有限公司</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">设计费</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">室内设计</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">HT20260303</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">OD20260303</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">王五</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        <span class="ml-3 text-sm font-medium text-gray-700">关闭</span>
+                                    </label>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">关闭</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <a href="#" class="text-primary hover:text-primary-dark mr-3">查看</a>
+                                    <a href="#" class="text-gray-600 hover:text-gray-900">编辑</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 分页 -->
+                <div class="flex justify-between items-center mt-6">
+                    <div class="text-sm text-gray-600">
+                        显示 1 至 3 条，共 15 条
+                    </div>
+                    <div class="flex space-x-1">
+                        <button class="px-3 py-1 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            <i class="fa fa-chevron-left"></i>
+                        </button>
+                        <button class="px-3 py-1 border border-primary bg-primary text-white rounded-md">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-50">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-50">3</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-50">
+                            <i class="fa fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 新增项目模态框 -->
+    <div id="add-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">新增项目</h3>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">公司 <span class="text-red-500">*</span></label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">请选择</option>
+                                <option value="1">深圳积木科技有限公司</option>
+                                <option value="2">北京积木科技有限公司</option>
+                                <option value="3">上海积木科技有限公司</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">项目类型 <span class="text-red-500">*</span></label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">请选择</option>
+                                <option value="1">整装</option>
+                                <option value="2">软装</option>
+                                <option value="3">设计费</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">需求类型 <span class="text-red-500">*</span></label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">请选择</option>
+                                <option value="1">住宅装修</option>
+                                <option value="2">办公室装修</option>
+                                <option value="3">室内设计</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">客户名称 <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">客户编码 <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">订单号 <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">合同号 <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">合同名称 <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">产品分类</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">产品名称</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div id="design-fee-fields">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">所属整软定合同号</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div id="design-fee-percentage">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">设计费提成比例</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">省市区</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">楼盘名称</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">签单设计部门</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">楼盘地址</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">签单日期</label>
+                            <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">来源系统</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">请选择</option>
+                                <option value="1">svi</option>
+                                <option value="2">积木云装</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">
+                <button id="cancel-add" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                    取消
+                </button>
+                <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90">
+                    保存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 项目详情模态框 -->
+    <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-5xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">项目详情</h3>
+            </div>
+            <div class="p-6">
+                <!-- 基础信息 -->
+                <div class="mb-6">
+                    <h4 class="text-md font-semibold text-gray-700 mb-3">基础信息</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">公司</label>
+                            <p class="text-sm text-gray-900">深圳积木科技有限公司</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">项目类型</label>
+                            <p class="text-sm text-gray-900">整装</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">需求类型</label>
+                            <p class="text-sm text-gray-900">住宅装修</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">客户名称</label>
+                            <p class="text-sm text-gray-900">张三</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">客户编码</label>
+                            <p class="text-sm text-gray-900">C001</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">订单号</label>
+                            <p class="text-sm text-gray-900">OD20260301</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">合同号</label>
+                            <p class="text-sm text-gray-900">HT20260301</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">合同名称</label>
+                            <p class="text-sm text-gray-900">阳光花园装修合同</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">业务线</label>
+                            <p class="text-sm text-gray-900">家装</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">产品分类</label>
+                            <p class="text-sm text-gray-900">整装</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">产品名称</label>
+                            <p class="text-sm text-gray-900">舒适套餐</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">省市区</label>
+                            <p class="text-sm text-gray-900">广东省深圳市南山区</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">楼盘名称</label>
+                            <p class="text-sm text-gray-900">阳光花园</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">楼盘地址</label>
+                            <p class="text-sm text-gray-900">深圳市南山区阳光花园3栋101</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">签单日期</label>
+                            <p class="text-sm text-gray-900">2026-03-01</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">创建日期</label>
+                            <p class="text-sm text-gray-900">2026-03-01</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">修改日期</label>
+                            <p class="text-sm text-gray-900">2026-03-02</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">来源系统</label>
+                            <p class="text-sm text-gray-900">svi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 核算信息 -->
+                <div class="mb-6">
+                    <h4 class="text-md font-semibold text-gray-700 mb-3">核算信息</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">预计总收入</label>
+                            <p class="text-sm text-gray-900">¥200,000.00</p>
+                            <div class="pl-4 mt-1">
+                                <p class="text-xs text-gray-600">开工前收入: ¥180,000.00</p>
+                                <p class="text-xs text-gray-600">增减项收入: ¥15,000.00</p>
+                                <p class="text-xs text-gray-600">附加收入: ¥5,000.00</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">预计总成本</label>
+                            <p class="text-sm text-gray-900">¥150,000.00</p>
+                            <div class="pl-4 mt-1">
+                                <p class="text-xs text-gray-600">开工前成本: ¥130,000.00</p>
+                                <p class="text-xs text-gray-600">增减项目成本: ¥20,000.00</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">应收总额</label>
+                            <p class="text-sm text-gray-900">¥200,000.00</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">收款总额</label>
+                            <p class="text-sm text-gray-900">¥150,000.00</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">累计确认收入金额</label>
+                            <p class="text-sm text-gray-900">¥120,000.00</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">发包模式</label>
+                            <p class="text-sm text-gray-900">项目经理</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 状态信息 -->
+                <div class="mb-6">
+                    <h4 class="text-md font-semibold text-gray-700 mb-3">状态信息</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">项目状态</label>
+                            <p class="text-sm text-gray-900">在建</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">开工日期</label>
+                            <p class="text-sm text-gray-900">2026-03-10</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">竣工日期</label>
+                            <p class="text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">财务确认竣工日期</label>
+                            <p class="text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">设计费待确认收金额</label>
+                            <p class="text-sm text-gray-900">¥30,000.00</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">关闭状态</label>
+                            <p class="text-sm text-gray-900">打开</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500">最后核算期间</label>
+                            <p class="text-sm text-gray-900">2026-03</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目变更日志 -->
+                <div>
+                    <h4 class="text-md font-semibold text-gray-700 mb-3">项目变更日志</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">变更对象</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">变更前</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">变更后</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作人</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作时间</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">预计总收入</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">¥180,000.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">¥200,000.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">管理员</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2026-03-02 10:00:00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end">
+                <button id="close-detail" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 侧边栏切换
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.querySelector('main');
+            sidebar.classList.toggle('w-64');
+            sidebar.classList.toggle('w-20');
+            if (sidebar.classList.contains('w-20')) {
+                main.classList.remove('ml-64');
+                main.classList.add('ml-20');
+                // 隐藏文字
+                const sidebarTexts = sidebar.querySelectorAll('span');
+                sidebarTexts.forEach(text => text.classList.add('hidden'));
+            } else {
+                main.classList.remove('ml-20');
+                main.classList.add('ml-64');
+                // 显示文字
+                const sidebarTexts = sidebar.querySelectorAll('span');
+                sidebarTexts.forEach(text => text.classList.remove('hidden'));
+            }
+        });
+
+        // 新增项目模态框
+        document.getElementById('add-project').addEventListener('click', function() {
+            document.getElementById('add-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('cancel-add').addEventListener('click', function() {
+            document.getElementById('add-modal').classList.add('hidden');
+        });
+
+        // 点击模态框外部关闭
+        document.getElementById('add-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // 项目类型切换逻辑
+        const projectTypeSelect = document.querySelector('select[name="projectType"]');
+        const designFeeFields = document.getElementById('design-fee-fields');
+        const designFeePercentage = document.getElementById('design-fee-percentage');
+
+        if (projectTypeSelect) {
+            projectTypeSelect.addEventListener('change', function() {
+                if (this.value === '3') { // 设计费
+                    designFeeFields.classList.remove('hidden');
+                    designFeePercentage.classList.remove('hidden');
+                } else {
+                    designFeeFields.classList.add('hidden');
+                    designFeePercentage.classList.add('hidden');
+                }
+            });
+        }
+
+        // 查看项目详情
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (this.textContent.trim() === '查看') {
+                    document.getElementById('detail-modal').classList.remove('hidden');
+                }
+            });
+        });
+
+        document.getElementById('close-detail').addEventListener('click', function() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        });
+
+        // 点击模态框外部关闭
+        document.getElementById('detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
